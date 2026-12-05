@@ -1,0 +1,8 @@
+SQL log captured with Peewee debug logging enabled, after the fix.
+Screen: "My groceries" list for UserID 1 (4 items).
+Code change: GroceryItem.select(GroceryItem, Category).join(Category)
+
+SQL: ('SELECT COUNT(1) FROM (SELECT 1 FROM "Users" AS "t1") AS "_wrapped" LIMIT ?', [1])
+SQL: ('SELECT "t1"."ItemID", "t1"."UserID", "t1"."CategoryID", "t1"."ItemName", "t1"."Quantity", "t1"."PurchaseDate", "t1"."ExpirationDate", "t1"."Status", "t2"."CategoryID", "t2"."CategoryName" FROM "GroceryItem" AS "t1" INNER JOIN "Categories" AS "t2" ON ("t1"."CategoryID" = "t2"."CategoryID") WHERE ("t1"."UserID" = ?) ORDER BY "t1"."ExpirationDate"', [1])
+
+Result: 1 SELECT with an INNER JOIN for 4 rows (was 5 SELECTs before the fix).

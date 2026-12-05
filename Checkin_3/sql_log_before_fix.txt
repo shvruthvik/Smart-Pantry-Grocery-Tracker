@@ -1,0 +1,12 @@
+SQL log captured with Peewee debug logging enabled, before the fix.
+Screen: "My groceries" list for UserID 1 (4 items).
+Code: item.category.category_name inside the list loop.
+
+SQL: ('SELECT COUNT(1) FROM (SELECT 1 FROM "Users" AS "t1") AS "_wrapped" LIMIT ?', [1])
+SQL: ('SELECT "t1"."ItemID", "t1"."UserID", "t1"."CategoryID", "t1"."ItemName", "t1"."Quantity", "t1"."PurchaseDate", "t1"."ExpirationDate", "t1"."Status" FROM "GroceryItem" AS "t1" WHERE ("t1"."UserID" = ?) ORDER BY "t1"."ExpirationDate"', [1])
+SQL: ('SELECT "t1"."CategoryID", "t1"."CategoryName" FROM "Categories" AS "t1" WHERE ("t1"."CategoryID" = ?) LIMIT ? OFFSET ?', [3, 1, 0])
+SQL: ('SELECT "t1"."CategoryID", "t1"."CategoryName" FROM "Categories" AS "t1" WHERE ("t1"."CategoryID" = ?) LIMIT ? OFFSET ?', [2, 1, 0])
+SQL: ('SELECT "t1"."CategoryID", "t1"."CategoryName" FROM "Categories" AS "t1" WHERE ("t1"."CategoryID" = ?) LIMIT ? OFFSET ?', [1, 1, 0])
+SQL: ('SELECT "t1"."CategoryID", "t1"."CategoryName" FROM "Categories" AS "t1" WHERE ("t1"."CategoryID" = ?) LIMIT ? OFFSET ?', [3, 1, 0])
+
+Result: 1 query for the items + 4 queries for categories = 5 SELECTs for 4 rows.
