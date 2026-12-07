@@ -1,0 +1,5 @@
+﻿(101, 'Spinach', 'Vegetables', 1, '2026-10-06', 'Active')
+(102, 'Milk', 'Dairy', 1, '2026-10-05', 'Active')
+(103, 'Apples', 'Fruits', 5, '2026-10-15', 'Active')
+(106, 'Bananas', 'Fruits', 3, '2026-10-02', 'Discarded')
+(107, 'Yogurt', 'Dairy', 2, '2026-12-11', 'Consumed')
