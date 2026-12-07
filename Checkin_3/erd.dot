@@ -1,0 +1,44 @@
+digraph ERD {
+  graph [rankdir=TB, splines=line, nodesep=1.2, ranksep=1.0, pad=0.4, bgcolor="white",
+         label=<<b>Smart Pantry – Entity-Relationship Diagram (3NF)</b>>, labelloc=t, fontsize=20, fontname="Helvetica"];
+  node  [shape=plain, fontname="Helvetica", fontsize=13];
+  edge  [fontname="Helvetica", fontsize=13, color="#333333", arrowhead=none, penwidth=1.6];
+
+  Users [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="7">
+      <tr><td colspan="3" bgcolor="#2E6B8A"><font color="white"><b>Users</b></font></td></tr>
+      <tr><td bgcolor="#F2F2F2"><b>Key</b></td><td bgcolor="#F2F2F2"><b>Column</b></td><td bgcolor="#F2F2F2"><b>Type / Constraint</b></td></tr>
+      <tr><td><b>PK</b></td><td align="left"><b>UserID</b></td><td align="left">INTEGER PRIMARY KEY</td></tr>
+      <tr><td></td><td align="left">Name</td><td align="left">VARCHAR(100) NOT NULL</td></tr>
+      <tr><td></td><td align="left">Email</td><td align="left">VARCHAR(150) NOT NULL UNIQUE</td></tr>
+    </table>>];
+
+  Categories [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="7">
+      <tr><td colspan="3" bgcolor="#2E6B8A"><font color="white"><b>Categories</b></font></td></tr>
+      <tr><td bgcolor="#F2F2F2"><b>Key</b></td><td bgcolor="#F2F2F2"><b>Column</b></td><td bgcolor="#F2F2F2"><b>Type / Constraint</b></td></tr>
+      <tr><td><b>PK</b></td><td align="left"><b>CategoryID</b></td><td align="left">INTEGER PRIMARY KEY</td></tr>
+      <tr><td></td><td align="left">CategoryName</td><td align="left">VARCHAR(50) NOT NULL UNIQUE</td></tr>
+    </table>>];
+
+  GroceryItem [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="7">
+      <tr><td colspan="3" bgcolor="#2E6B8A"><font color="white"><b>GroceryItem</b></font></td></tr>
+      <tr><td bgcolor="#F2F2F2"><b>Key</b></td><td bgcolor="#F2F2F2"><b>Column</b></td><td bgcolor="#F2F2F2"><b>Type / Constraint</b></td></tr>
+      <tr><td><b>PK</b></td><td align="left"><b>ItemID</b></td><td align="left">INTEGER PRIMARY KEY</td></tr>
+      <tr><td><b>FK</b></td><td align="left">UserID</td><td align="left">INTEGER NOT NULL → Users</td></tr>
+      <tr><td><b>FK</b></td><td align="left">CategoryID</td><td align="left">INTEGER NOT NULL → Categories</td></tr>
+      <tr><td></td><td align="left">ItemName</td><td align="left">VARCHAR(100) NOT NULL</td></tr>
+      <tr><td></td><td align="left">Quantity</td><td align="left" balign="left">INTEGER NOT NULL<br/>CHECK (Quantity &gt; 0)</td></tr>
+      <tr><td></td><td align="left">PurchaseDate</td><td align="left">DATE NOT NULL</td></tr>
+      <tr><td></td><td align="left">ExpirationDate</td><td align="left" balign="left">DATE NOT NULL<br/>CHECK (ExpirationDate &gt;= PurchaseDate)</td></tr>
+      <tr><td></td><td align="left">Status</td><td align="left" balign="left">VARCHAR(20) NOT NULL<br/>CHECK (Status IN ('Active', 'Consumed', 'Discarded'))</td></tr>
+    </table>>];
+
+  Users -> GroceryItem [label=<<i>owns</i>>, taillabel="1", headlabel="M", labeldistance=1.8, fontsize=15];
+  Categories -> GroceryItem [label=<<i>classifies</i>>, taillabel="1", headlabel="M", labeldistance=1.8, fontsize=15];
+
+  note [shape=note, fontsize=12, style=filled, fillcolor="#FFF8DC", label="Expired and Expiring Soon are not stored.\nThey are calculated by the app:\nExpired = ExpirationDate < today\nExpiring Soon = today <= ExpirationDate <= today + 7 days"];
+  { rank=same; GroceryItem; note }
+  GroceryItem -> note [style=dashed, color="#999999"];
+}
