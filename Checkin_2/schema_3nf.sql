@@ -26,9 +26,6 @@ CREATE TABLE Users (
 -- 2. Create Categories table
 -- --------------------------------------------------
 
-DROP TABLE IF EXISTS GroceryItem;
-DROP TABLE IF EXISTS Categories;
-DROP TABLE IF EXISTS Users;
 CREATE TABLE Categories (
     CategoryID INTEGER PRIMARY KEY,
     CategoryName VARCHAR(50) NOT NULL UNIQUE
@@ -38,9 +35,6 @@ CREATE TABLE Categories (
 -- 3. Create GroceryItem table
 -- --------------------------------------------------
 
-DROP TABLE IF EXISTS GroceryItem;
-DROP TABLE IF EXISTS Categories;
-DROP TABLE IF EXISTS Users;
 CREATE TABLE GroceryItem (
     ItemID INTEGER PRIMARY KEY,
     UserID INTEGER NOT NULL,
