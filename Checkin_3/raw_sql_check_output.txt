@@ -1,0 +1,25 @@
+﻿=== 1. What the ORM did before the fix (N+1) ===
+Statements sent to SQLite: 5
+   ('Bananas', 'Fruits', '2026-10-02')
+   ('Milk', 'Dairy', '2026-10-05')
+   ('Spinach', 'Vegetables', '2026-10-06')
+   ('Apples', 'Fruits', '2026-10-15')
+
+=== 2. What the ORM does after the fix (JOIN) ===
+Statements sent to SQLite: 1
+   ('Bananas', 'Fruits', '2026-10-02')
+   ('Milk', 'Dairy', '2026-10-05')
+   ('Spinach', 'Vegetables', '2026-10-06')
+   ('Apples', 'Fruits', '2026-10-15')
+
+Same results: True
+
+=== 3. Query plan for the JOIN (Check-in 2 schema, no extra indexes) ===
+   SCAN t1
+   SEARCH t2 USING INTEGER PRIMARY KEY (rowid=?)
+   USE TEMP B-TREE FOR ORDER BY
+
+=== 4. Query plan after adding the index Peewee creates on UserID ===
+   SEARCH t1 USING INDEX groceryitem_UserID (UserID=?)
+   SEARCH t2 USING INTEGER PRIMARY KEY (rowid=?)
+   USE TEMP B-TREE FOR ORDER BY
